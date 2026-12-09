@@ -82,7 +82,7 @@ func SourceGrammar() *Grammar {
 }
 
 // ReducedGrammar — грамматика после устранения бесполезных символов,
-// ε-правил, цепных правил и левой рекурсии (раздел 3.3 отчёта, правила p1–p10).
+// ε-правил, цепных правил и левой рекурсии (раздел 8.3 отчёта, правила p1–p10).
 // Она же находится в нормальной форме Грейбах.
 func ReducedGrammar() *Grammar {
 	return &Grammar{
@@ -97,7 +97,7 @@ func ReducedGrammar() *Grammar {
 	}
 }
 
-// ChomskyGrammar — нормальная форма Хомского (раздел 4.2 отчёта).
+// ChomskyGrammar — нормальная форма Хомского (раздел 9.2 отчёта).
 func ChomskyGrammar() *Grammar {
 	return &Grammar{
 		Name:      "GХ",
@@ -114,7 +114,7 @@ func ChomskyGrammar() *Grammar {
 }
 
 // GreibachGrammar — нормальная форма Грейбах, полученная из GХ
-// обратной подстановкой (раздел 4.3 отчёта).
+// обратной подстановкой (раздел 9.3 отчёта).
 func GreibachGrammar() *Grammar {
 	return &Grammar{
 		Name:         "GГ",

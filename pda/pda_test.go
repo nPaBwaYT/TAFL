@@ -22,14 +22,14 @@ func stepGrammar(name string, nonterminals []string, rules ...string) *Grammar {
 }
 
 var (
-	// G1 — без непроизводящих символов (раздел 2.2).
+	// G1 — без непроизводящих символов (раздел 7.2).
 	g1 = stepGrammar("G1", strings.Fields("S A B C D G W R"),
 		"S → a A B | t R", "A → b C", "C → d D", "D → G", "G → f", "B → c A W", "W → ε", "R → R m | m")
-	// G2 — без недостижимых символов (раздел 2.3): правила те же, из T ушёл h.
-	// G3 — без ε-правил (раздел 2.4).
+	// G2 — без недостижимых символов (раздел 7.3): правила те же, из T ушёл h.
+	// G3 — без ε-правил (раздел 7.4).
 	g3 = stepGrammar("G3", strings.Fields("S A B C D G R"),
 		"S → a A B | t R", "A → b C", "C → d D", "D → G", "G → f", "B → c A", "R → R m | m")
-	// G4 — без цепных правил (раздел 3.1).
+	// G4 — без цепных правил (раздел 8.1).
 	g4 = stepGrammar("G4", strings.Fields("S A B C D R"),
 		"S → a A B | t R", "A → b C", "C → d D", "D → f", "B → c A", "R → R m | m")
 )
@@ -91,7 +91,7 @@ func TestEquivalence(t *testing.T) {
 	}
 }
 
-// TestNormalForms проверяет выводы раздела 4 о форме грамматик.
+// TestNormalForms проверяет выводы раздела 9 о форме грамматик.
 func TestNormalForms(t *testing.T) {
 	cases := []struct {
 		g                 *Grammar
